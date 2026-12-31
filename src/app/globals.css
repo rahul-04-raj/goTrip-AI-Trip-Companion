@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Atlas & Field Journal — Daylight Indian Editorial Palette */
+  --color-canvas: #f7f4ee;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #efebe3;
+  --color-border: #ded8ce;
+  --color-border-strong: #c8bfb1;
+
+  --color-ink: #141210;
+  --color-ink-secondary: #4b453e;
+  --color-ink-muted: #6b6258;
+
+  /* Signature Vermilion Stamp + Semantic Atlas Inks */
+  --color-hero: #141210;
+  --color-hero-mid: #201c18;
+  --color-brand: #c83e2b;
+  --color-brand-hover: #a83120;
+  --color-brand-soft: #fcefEC;
+
+  --color-forest: #1b5e4b;
+  --color-forest-soft: #e9f3ef;
+
+  --color-saffron: #d98a0b;
+  --color-saffron-deep: #9a6008;
+  --color-saffron-soft: #fdf4e2;
+
+  --color-accent: #c83e2b;
+  --color-accent-soft: #fcefec;
+
+  --color-adventure: #165b8e;
+  --color-adventure-soft: #e8f2f9;
+
+  --color-nature: #1b5e4b;
+  --color-nature-soft: #e9f3ef;
+
+  --color-culture: #3730a3;
+  --color-culture-soft: #eef0fb;
+
+  --color-verified: #1b5e4b;
+  --color-verified-soft: #e9f3ef;
+  --color-warning: #9a6008;
+  --color-warning-soft: #fdf4e2;
+
+  /* Typography */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 0.875rem;
+  --radius-input: 0.5rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  caret-color: #c83e2b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #fcefEC;
+  color: #a83120;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Authored entrance & tactile ticket stamp motion */
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ink-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.16) rotate(-7deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.98) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+@keyframes subtle-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-rise {
+  animation: sheet-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ink-stamp {
+  animation: ink-stamp 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center;
+}
+
+.animate-subtle-pop {
+  animation: subtle-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* BrandMark compass needle micro-response (parent stays stationary) */
+.brand-needle {
+  transform-box: fill-box;
+  transform-origin: 50% 62%;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .brand-needle,
+.group:focus-visible .brand-needle {
+  transform: rotate(18deg);
+}
+
+/* Balanced workspace split for /plan Stay Picker */
+.planner-split {
+  display: grid;
+  grid-template-columns: minmax(560px, 1.32fr) 1fr;
+}
+
+@media (max-width: 1080px) {
+  .planner-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aspect-editorial {
+  aspect-ratio: 16 / 10;
+}
+
+/* Ticket-style perforation divider with side punch notches */
+.ticket-rule {
+  border-top: 1px dashed #c8bfb1;
+}
+
+.ticket-perforation {
+  position: relative;
+  display: flex;
+  height: 18px;
+  align-items: center;
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 18px;
+  transform: translateY(-50%);
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border-strong);
+  pointer-events: none;
+}
+
+.ticket-perforation::before {
+  left: -1px;
+  border-left-color: var(--color-canvas);
+  border-radius: 0 9999px 9999px 0;
+}
+
+.ticket-perforation::after {
+  right: -1px;
+  border-right-color: var(--color-canvas);
+  border-radius: 9999px 0 0 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-rise,
+  .animate-ink-stamp,
+  .animate-subtle-pop {
+    animation-duration: 0.16s;
+    animation-name: reduced-fade;
+  }
+
+  .brand-needle {
+    transition: none;
+  }
+
+  .group:hover .brand-needle,
+  .group:focus-visible .brand-needle {
+    transform: none;
+  }
+}
+
+@keyframes reduced-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.calm-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.calm-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.calm-scroll::-webkit-scrollbar-thumb {
+  background: #c8bfb1;
+  border-radius: 999px;
+}
+
+.calm-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a39787;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(247, 244, 238, 0.92) !important;
+  color: #4b453e !important;
+}
+
+/* Print / Editorial PDF */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #141210 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-day-break {
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
