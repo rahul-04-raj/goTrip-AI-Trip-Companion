@@ -17,7 +17,7 @@
   --color-hero-mid: #201c18;
   --color-brand: #c83e2b;
   --color-brand-hover: #a83120;
-  --color-brand-soft: #fcefEC;
+  --color-brand-soft: #fcefec;
 
   --color-forest: #1b5e4b;
   --color-forest-soft: #e9f3ef;
@@ -62,14 +62,14 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.6;
-  caret-color: #c83e2b;
+  caret-color: var(--color-brand);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: #fcefEC;
-  color: #a83120;
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand-hover);
 }
 
 .font-display {
@@ -157,7 +157,8 @@ body {
 
 /* Ticket-style perforation divider with side punch notches */
 .ticket-rule {
-  border-top: 1px dashed #c8bfb1;
+  position: relative;
+  border-top: 1px dashed var(--color-border-strong);
 }
 
 .ticket-perforation {
@@ -172,6 +173,7 @@ body {
   content: "";
   position: absolute;
   top: 50%;
+  z-index: 1;
   width: 9px;
   height: 18px;
   transform: translateY(-50%);

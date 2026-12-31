@@ -44,11 +44,11 @@ export function RecentTripsStrip() {
   if (trips.length === 0 && !recentlyDeleted) return null;
 
   return (
-    <section aria-label="Saved drafts on this device">
+    <section aria-label="Saved drafts on this device" className="mt-8">
       <div className="mb-2 flex items-baseline justify-between border-b border-border pb-2">
-        <h2 className="text-[13.5px] font-semibold text-ink">Saved drafts on this device</h2>
-        <span className="font-mono text-[12px] tabular-nums text-ink-muted">
-          {trips.length}
+        <h2 className="text-[13px] font-semibold text-ink-secondary">Saved drafts on this device</h2>
+        <span className="font-mono text-[11.5px] tabular-nums text-ink-muted">
+          {trips.length > 6 ? `Latest 6 of ${trips.length}` : trips.length}
         </span>
       </div>
 
@@ -76,11 +76,11 @@ export function RecentTripsStrip() {
         {trips.slice(0, 6).map((t) => (
           <div
             key={t.id}
-            className="group flex items-center justify-between gap-3 py-3 transition"
+            className="flex items-center justify-between gap-2 py-2"
           >
             <Link
               href={`/trips/${t.id}`}
-              className="flex min-w-0 flex-1 items-baseline justify-between gap-4 rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="group flex min-w-0 flex-1 items-baseline justify-between gap-4 rounded-[6px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               <span className="flex min-w-0 items-center gap-1.5">
                 <span className="truncate text-[14.5px] font-semibold text-ink group-hover:text-brand transition-colors">
@@ -96,7 +96,7 @@ export function RecentTripsStrip() {
               type="button"
               onClick={() => handleDelete(t)}
               aria-label={`Delete ${t.title}`}
-              className="rounded-md p-1.5 text-ink-muted hover:bg-brand-soft hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-brand-soft hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>

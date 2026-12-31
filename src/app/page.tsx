@@ -27,7 +27,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[620px] flex-1 flex-col justify-center px-5 py-12 sm:py-16 animate-sheet-rise">
+      <main className="mx-auto flex w-full max-w-[620px] flex-1 flex-col justify-center px-4 py-9 sm:px-5 sm:py-14 animate-sheet-rise">
         <div className="mb-7 text-center">
           <h1 className="font-display text-[clamp(2.2rem,5vw,3.2rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink [text-wrap:balance]">
             Plan your next India trip.
@@ -78,9 +78,7 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <div className="mt-8">
-          <RecentTripsStrip />
-        </div>
+        <RecentTripsStrip />
       </main>
     </div>
   );

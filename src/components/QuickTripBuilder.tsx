@@ -147,7 +147,9 @@ export function QuickTripBuilder() {
         setSuggestions([]);
         setOpenSuggestions(false);
       } finally {
-        setSearching(false);
+        if (!controller?.signal.aborted) {
+          setSearching(false);
+        }
       }
     }, 280);
     return () => {
@@ -278,7 +280,7 @@ export function QuickTripBuilder() {
       className="rounded-[16px] border border-border-strong bg-surface shadow-[0_24px_56px_-28px_rgba(20,18,16,0.22)]"
     >
       {/* Ticket stub header strip — live trip summary */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[15px] border-b border-border bg-surface-subtle/60 px-6 py-2.5 sm:px-7">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[15px] border-b border-border bg-surface-subtle/60 px-5 py-2.5 sm:px-7">
         <div className="flex min-w-0 items-center gap-2">
           <span
             className={cn(
@@ -311,7 +313,7 @@ export function QuickTripBuilder() {
       </div>
 
       {/* Top ticket section — Destination */}
-      <div className="space-y-5 p-6 sm:p-7">
+      <div className="space-y-5 p-5 sm:p-7">
         <div ref={dropdownRef} className="relative">
           <label
             htmlFor="destination-input"
@@ -329,6 +331,8 @@ export function QuickTripBuilder() {
               aria-expanded={openSuggestions && suggestions.length > 0}
               aria-controls="destination-suggestions"
               aria-autocomplete="list"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? "destination-error" : undefined}
               aria-activedescendant={
                 activeIndex >= 0 && suggestions[activeIndex]
                   ? `suggestion-${suggestions[activeIndex].id}`
@@ -348,7 +352,9 @@ export function QuickTripBuilder() {
               autoComplete="off"
             />
             {searching && (
-              <Loader2 className="absolute right-3.5 top-3.5 h-4 w-4 animate-spin text-ink-muted" />
+              <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center">
+                <Loader2 className="h-4 w-4 animate-spin text-ink-muted" aria-hidden="true" />
+              </span>
             )}
           </div>
 
@@ -485,7 +491,7 @@ export function QuickTripBuilder() {
       </div>
 
       {/* Bottom ticket section — Budget, Pace, Focus, Action */}
-      <div className="space-y-5 p-6 sm:p-7">
+      <div className="space-y-5 p-5 sm:p-7">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1.2fr_1fr]">
           <div>
             <label
@@ -496,7 +502,7 @@ export function QuickTripBuilder() {
               Total budget per person
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-2.5 font-mono text-[14px] font-semibold text-ink-muted">
+              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center font-mono text-[14px] font-semibold text-ink-muted">
                 ₹
               </span>
               <input
@@ -504,8 +510,11 @@ export function QuickTripBuilder() {
                 type="number"
                 min={1500}
                 step={500}
-                value={totalBudget}
+                value={totalBudget || ""}
                 onChange={(e) => setTotalBudget(Math.max(0, Number(e.target.value) || 0))}
+                onBlur={() => {
+                  if (totalBudget < 1500) setTotalBudget(1500);
+                }}
                 className="w-full rounded-[8px] border border-border bg-canvas py-2.5 pl-7 pr-3 font-mono text-[14px] font-semibold tabular-nums text-ink focus:border-ink focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20 transition"
               />
             </div>
@@ -528,6 +537,11 @@ export function QuickTripBuilder() {
               ))}
               <span className="text-[11px] text-ink-muted">excl. travel to city</span>
             </div>
+            {totalBudget > 0 && totalBudget < 1500 && (
+              <p className="mt-1.5 font-mono text-[11px] text-saffron-deep">
+                Minimum ₹1,500 per person
+              </p>
+            )}
           </div>
 
           <div>
@@ -613,7 +627,7 @@ export function QuickTripBuilder() {
                     active
                       ? "border-ink bg-ink text-white"
                       : disabled
-                      ? "cursor-not-allowed border-border/70 bg-canvas/60 text-ink-muted/60"
+                      ? "cursor-not-allowed border-border/80 bg-surface-subtle/50 text-ink-muted/75"
                       : "border-border bg-surface text-ink-secondary hover:border-ink hover:text-ink"
                   )}
                 >
@@ -626,6 +640,7 @@ export function QuickTripBuilder() {
 
         {error && (
           <p
+            id="destination-error"
             role="alert"
             className="animate-subtle-pop rounded-[8px] border border-brand/30 bg-brand-soft px-3.5 py-2.5 text-[13px] font-medium text-brand-hover"
           >
