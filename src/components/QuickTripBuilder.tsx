@@ -31,15 +31,21 @@ const INTEREST_OPTIONS = [
 const TIER_META = {
   backpacker: {
     label: "Backpacker",
-    className: "border-forest/25 bg-forest-soft text-forest",
+    barClass: "border-forest/25 bg-forest-soft/80 text-forest",
+    badgeClass: "border-forest/30 bg-surface text-forest",
+    separatorClass: "text-forest/40",
   },
   midrange: {
     label: "Midrange",
-    className: "border-saffron/30 bg-saffron-soft text-saffron-deep",
+    barClass: "border-saffron/35 bg-saffron-soft/85 text-saffron-deep",
+    badgeClass: "border-saffron/40 bg-surface text-saffron-deep",
+    separatorClass: "text-saffron-deep/40",
   },
   comfort: {
     label: "Comfort",
-    className: "border-culture/25 bg-culture-soft text-culture",
+    barClass: "border-culture/25 bg-culture-soft/85 text-culture",
+    badgeClass: "border-culture/30 bg-surface text-culture",
+    separatorClass: "text-culture/35",
   },
 } as const;
 
@@ -277,34 +283,34 @@ export function QuickTripBuilder() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[16px] border border-border-strong bg-surface shadow-[0_24px_56px_-28px_rgba(20,18,16,0.22)]"
+      className="rounded-[16px] border border-border-strong bg-surface shadow-[0_24px_56px_-28px_rgba(27,94,75,0.22),0_10px_24px_-18px_rgba(20,18,16,0.18)]"
     >
-      {/* Ticket stub header strip — live trip summary */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[15px] border-b border-border bg-surface-subtle/60 px-5 py-2.5 sm:px-7">
+      {/* Ticket stub header strip — deep Atlas Forest band */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[15px] bg-forest px-5 py-3 text-forest-soft sm:px-7">
         <div className="flex min-w-0 items-center gap-2">
           <span
             className={cn(
               "h-2 w-2 shrink-0 rounded-full transition-colors duration-200",
-              displayDest ? "bg-brand" : "bg-border-strong"
+              displayDest ? "bg-[#f4b34a]" : "bg-forest-soft/55"
             )}
             aria-hidden="true"
           />
           {displayDest ? (
             <span
               key={stampNonce}
-              className="animate-ink-stamp inline-flex items-center gap-1 rounded-[4px] border border-brand/45 bg-brand-soft px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-brand-hover"
+              className="animate-ink-stamp inline-flex items-center gap-1 rounded-[4px] border border-brand/35 bg-brand-soft px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-brand-hover"
             >
               <Check className="h-3 w-3 stroke-[2.5]" />
               {displayDest}
             </span>
           ) : (
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.04em] text-ink-muted">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-forest-soft">
               Trip slip
             </span>
           )}
         </div>
         <span
-          className="font-mono text-[11.5px] tabular-nums text-ink-secondary"
+          className="font-mono text-[11.5px] font-medium tabular-nums text-forest-soft"
           title={endDateTooltip ? `Ends ${endDateTooltip}` : undefined}
         >
           {dateRangeLabel && <>{dateRangeLabel} · </>}
@@ -370,10 +376,10 @@ export function QuickTripBuilder() {
                   aria-pressed={isSelected}
                   onClick={() => applyQuickPlace(city)}
                   className={cn(
-                    "rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 focus-visible:ring-offset-1",
+                    "rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/35 focus-visible:ring-offset-1",
                     isSelected
-                      ? "border-ink bg-ink text-white"
-                      : "border-border bg-canvas text-ink-secondary hover:border-ink hover:text-ink"
+                      ? "border-forest bg-forest text-white"
+                      : "border-border bg-canvas text-ink-secondary hover:border-forest/55 hover:bg-forest-soft/65 hover:text-forest"
                   )}
                 >
                   {city}
@@ -430,7 +436,7 @@ export function QuickTripBuilder() {
               htmlFor="start-date"
               className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary"
             >
-              <Calendar className="h-3.5 w-3.5 text-ink-muted" />
+              <Calendar className="h-3.5 w-3.5 text-saffron-deep" />
               Start date
             </label>
             <input
@@ -466,7 +472,7 @@ export function QuickTripBuilder() {
               htmlFor="travelers"
               className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary"
             >
-              <Users className="h-3.5 w-3.5 text-ink-muted" />
+              <Users className="h-3.5 w-3.5 text-adventure" />
               Travelers
             </label>
             <select
@@ -498,7 +504,7 @@ export function QuickTripBuilder() {
               htmlFor="total-budget"
               className="mb-1.5 flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary"
             >
-              <Wallet className="h-3.5 w-3.5 text-ink-muted" />
+              <Wallet className="h-3.5 w-3.5 text-forest" />
               Total budget per person
             </label>
             <div className="relative">
@@ -526,10 +532,10 @@ export function QuickTripBuilder() {
                   aria-pressed={totalBudget === amt}
                   onClick={() => setTotalBudget(amt)}
                   className={cn(
-                    "rounded-full border px-2 py-0.5 font-mono text-[11px] tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 focus-visible:ring-offset-1",
+                    "rounded-full border px-2 py-0.5 font-mono text-[11px] tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron/45 focus-visible:ring-offset-1",
                     totalBudget === amt
-                      ? "border-brand bg-brand-soft font-semibold text-brand-hover"
-                      : "border-border bg-canvas text-ink-muted hover:border-ink hover:text-ink"
+                      ? "border-saffron/55 bg-saffron-soft font-semibold text-saffron-deep"
+                      : "border-border bg-canvas text-ink-muted hover:border-saffron/50 hover:bg-saffron-soft/60 hover:text-saffron-deep"
                   )}
                 >
                   ₹{amt / 1000}k
@@ -569,14 +575,17 @@ export function QuickTripBuilder() {
           </div>
         </div>
 
-        {/* Live honest budget receipt readout */}
+        {/* Live honest budget receipt readout — tinted by active tier */}
         <div
           aria-live="polite"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-border bg-surface-subtle/50 px-3.5 py-2 text-[12px]"
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-2 rounded-[8px] border px-3.5 py-2 text-[12px] transition-colors duration-200",
+            tierInfo.barClass
+          )}
         >
-          <span className="font-mono tabular-nums text-ink-secondary">
+          <span className="font-mono font-medium tabular-nums">
             ~{formatCurrency(liveBudget.dailyBudgetLocal, "INR")}/day
-            <span className="mx-1.5 text-border-strong">·</span>
+            <span className={cn("mx-1.5", tierInfo.separatorClass)}>·</span>
             {daysCount === 1 ? (
               "Day trip"
             ) : (
@@ -589,7 +598,7 @@ export function QuickTripBuilder() {
           <span
             className={cn(
               "rounded-full border px-2 py-0.5 text-[11px] font-semibold transition-colors duration-200",
-              tierInfo.className
+              tierInfo.badgeClass
             )}
           >
             {tierInfo.label}
@@ -623,12 +632,12 @@ export function QuickTripBuilder() {
                   disabled={disabled}
                   onClick={() => toggleInterest(item)}
                   className={cn(
-                    "rounded-full border px-3 py-1 text-[12.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 focus-visible:ring-offset-1",
+                    "rounded-full border px-3 py-1 text-[12.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25 focus-visible:ring-offset-1",
                     active
                       ? "border-ink bg-ink text-white"
                       : disabled
                       ? "cursor-not-allowed border-border/80 bg-surface-subtle/50 text-ink-muted/75"
-                      : "border-border bg-surface text-ink-secondary hover:border-ink hover:text-ink"
+                      : "border-border bg-surface text-ink-secondary hover:border-ink/60 hover:bg-surface-subtle/60 hover:text-ink"
                   )}
                 >
                   {item}
