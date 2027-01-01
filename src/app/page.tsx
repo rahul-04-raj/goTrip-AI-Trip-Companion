@@ -70,7 +70,7 @@ export default function HomePage() {
       <main className="relative mx-auto flex w-full max-w-[660px] flex-1 flex-col justify-center px-4 py-9 sm:px-5 sm:py-14 animate-sheet-rise">
         <div className="mb-7 text-center">
           <h1 className="font-display text-[clamp(2.2rem,5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink [text-wrap:balance]">
-            Plan your next <span className="text-forest">India</span> trip.
+            Plan your next <span className="text-forest">trip</span>.
           </h1>
           <p className="mt-2.5 text-[15.5px] text-ink-secondary">
             Pick your stay area, budget in ₹, and day-by-day plan.
